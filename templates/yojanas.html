@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Yojanas - Crop Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="main-nav">
+        <a href="{{ url_for('home') }}" class="nav-logo">🌾 Crop Disease Detection</a>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}" data-i18n="navHome">Home</a>
+            <a href="{{ url_for('yojanas') }}" class="active" data-i18n="navYojanas">Yojanas</a>
+            <a href="{{ url_for('seva_finance') }}" data-i18n="navSevaFinance">Seva & Finance</a>
+            <a href="{{ url_for('about') }}" data-i18n="navAbout">About</a>
+            <a href="{{ url_for('contact') }}" data-i18n="navContact">Contact</a>
+            {% if session.get('user') %}
+            <span class="nav-user">{{ session.get('name', 'User') }}</span>
+            <a href="{{ url_for('logout') }}" data-i18n="logout">Logout</a>
+            {% else %}
+            <a href="{{ url_for('login') }}" data-i18n="login">Login</a>
+            <a href="{{ url_for('register') }}" data-i18n="register">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+    <div class="container">
+        <header>
+            <h1 data-i18n="yojanaPageTitle">🏛️ Government Yojanas (Schemes)</h1>
+            <p class="subtitle" data-i18n="yojanaPageSubtitle">Government schemes and benefits for farmers</p>
+        </header>
+
+        <div class="yojana-page-content">
+            <div id="yojanaList" class="yojana-list"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='yojanas.js') }}"></script>
+</body>
+</html>

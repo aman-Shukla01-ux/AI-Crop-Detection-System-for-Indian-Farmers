@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seva & Finance - Crop Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="main-nav">
+        <a href="{{ url_for('home') }}" class="nav-logo">🌾 Crop Disease Detection</a>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}" data-i18n="navHome">Home</a>
+            <a href="{{ url_for('yojanas') }}" data-i18n="navYojanas">Yojanas</a>
+            <a href="{{ url_for('seva_finance') }}" class="active" data-i18n="navSevaFinance">Seva & Finance</a>
+            <a href="{{ url_for('about') }}" data-i18n="navAbout">About</a>
+            <a href="{{ url_for('contact') }}" data-i18n="navContact">Contact</a>
+            {% if session.get('user') %}
+            <span class="nav-user">{{ session.get('name', 'User') }}</span>
+            <a href="{{ url_for('logout') }}" data-i18n="logout">Logout</a>
+            {% else %}
+            <a href="{{ url_for('login') }}" data-i18n="login">Login</a>
+            <a href="{{ url_for('register') }}" data-i18n="register">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+    <div class="container">
+        <header>
+            <h1 data-i18n="sevaFinancePageTitle">💰 Seva & Finance</h1>
+            <p class="subtitle" data-i18n="sevaFinancePageSubtitle">Banks, Loans, NGOs, Trusts, and Financial Services</p>
+        </header>
+
+        <div class="seva-finance-page-content">
+            <div id="sevaFinanceContent" class="seva-finance-content"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='seva_finance.js') }}"></script>
+</body>
+</html>

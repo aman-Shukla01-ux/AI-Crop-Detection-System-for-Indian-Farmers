@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Crop Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="page-about">
+    <nav class="main-nav">
+        <a href="{{ url_for('home') }}" class="nav-logo">🌾 Crop Disease Detection</a>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}" data-i18n="navHome">Home</a>
+            <a href="{{ url_for('about') }}" class="active" data-i18n="navAbout">About</a>
+            <a href="{{ url_for('contact') }}" data-i18n="navContact">Contact</a>
+            {% if session.get('user') %}
+            <span class="nav-user">{{ session.get('name', 'User') }}</span>
+            <a href="{{ url_for('logout') }}" data-i18n="logout">Logout</a>
+            {% else %}
+            <a href="{{ url_for('login') }}" data-i18n="login">Login</a>
+            <a href="{{ url_for('register') }}" data-i18n="register">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container about-container">
+        <header class="page-header">
+            <h1 data-i18n="aboutHeroTitle">About our AI Crop Care platform</h1>
+            <p data-i18n="aboutHeroSubtitle">Built to help farmers make faster, safer crop decisions.</p>
+        </header>
+
+        <section class="about-section">
+            <h2 data-i18n="aboutMissionTitle">Our mission</h2>
+            <p data-i18n="aboutMissionBody1">
+                We want every farmer to have access to simple, practical and affordable crop advice. Many farmers lose yield because diseases are detected late, or because the wrong pesticides and fertilizers are used. Our platform combines image analysis, local weather and agronomy knowledge to give clear, step-by-step guidance.
+            </p>
+            <p data-i18n="aboutMissionBody2">
+                The goal is not to replace the local agronomist, but to give farmers a trusted digital assistant that saves time, reduces guesswork and improves income, especially for small and marginal farmers.
+            </p>
+        </section>
+
+        <section class="about-section">
+            <h2 data-i18n="aboutHowTitle">How the system helps you</h2>
+            <ul class="about-list">
+                <li data-i18n="aboutHowPoint1">Upload a clear photo of an affected leaf or plant part to get a probable disease name and description.</li>
+                <li data-i18n="aboutHowPoint2">See recommended fertilizers and pesticides for that disease, with simple text you can read or listen to in your own language.</li>
+                <li data-i18n="aboutHowPoint3">View nearby agro shops so you know where to buy the suggested inputs.</li>
+                <li data-i18n="aboutHowPoint4">Check weather conditions and advisories before spraying, so you choose the right time and avoid losses.</li>
+                <li data-i18n="aboutHowPoint5">Use the Hindi / Marathi / English voice assistant to guide farmers who are not comfortable reading long text on mobile screens.</li>
+            </ul>
+        </section>
+
+        <section class="about-section">
+            <h2 data-i18n="aboutTechTitle">Technology behind the platform</h2>
+            <p data-i18n="aboutTechBody1">
+                The backend of the platform is built in Python using the Flask framework. A convolutional neural network model (TensorFlow / Keras) is used to analyze crop images and map them to known disease patterns. Weather information is fetched from a public API and combined with simple rules to generate easy-to-understand advisories.
+            </p>
+            <p data-i18n="aboutTechBody2">
+                On the frontend, we use responsive HTML, CSS and JavaScript so that the application works smoothly on mobiles, tablets and desktops. The browser's Web Speech API is used to read important instructions in English, Hindi and Marathi, so the experience is accessible for farmers who prefer audio guidance.
+            </p>
+        </section>
+
+        <section class="about-section">
+            <h2 data-i18n="aboutFutureTitle">Our roadmap</h2>
+            <p data-i18n="aboutFutureBody1">
+                In the future we plan to support more crops, more regional languages, offline usage in low-network areas, and deeper integration with agri-input suppliers and government schemes. We also aim to continuously improve the disease detection model as more real-world images from farmers are collected (with their consent).
+            </p>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='about.js') }}"></script>
+</body>
+</html>
+

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Disease Detection - AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="main-nav">
+        <a href="{{ url_for('home') }}" class="nav-logo">🌾 Crop Disease Detection</a>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}" data-i18n="navHome">Home</a>
+            <a href="{{ url_for('yojanas') }}" data-i18n="navYojanas">Yojanas</a>
+            <a href="{{ url_for('seva_finance') }}" data-i18n="navSevaFinance">Seva & Finance</a>
+            <a href="{{ url_for('about') }}" data-i18n="navAbout">About</a>
+            <a href="{{ url_for('contact') }}" data-i18n="navContact">Contact</a>
+            {% if session.get('user') %}
+            <span class="nav-user">{{ session.get('name', 'User') }}</span>
+            <a href="{{ url_for('logout') }}" data-i18n="logout">Logout</a>
+            {% else %}
+            <a href="{{ url_for('login') }}" data-i18n="login">Login</a>
+            <a href="{{ url_for('register') }}" data-i18n="register">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+    <div class="container">
+        <header>
+            <h1 data-i18n="appTitle">🌾 AI Crop Disease Detection</h1>
+            <p class="subtitle" data-i18n="appSubtitle">Early Detection, Better Protection</p>
+        </header>
+
+        <!-- Language Selection -->
+        <div class="language-selector">
+            <label for="languageSelect" data-i18n="appLangLabel">Language / भाषा / भाषा</label>
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="hi">हिंदी (Hindi)</option>
+                <option value="mr">मराठी (Marathi)</option>
+            </select>
+            <button id="voiceBtn" class="voice-btn" data-i18n="voiceGuideBtn">🎤 Voice Guide</button>
+        </div>
+
+        <!-- What to do card -->
+        <div class="app-actions-card">
+            <p data-i18n="whatToDo">What would you like to do?</p>
+            <div class="app-actions-buttons">
+                <button type="button" id="goDisease" class="btn-primary" data-i18n="doDisease">
+                    Check crop disease
+                </button>
+                <button type="button" id="goWeather" class="btn-secondary" data-i18n="doWeather">
+                    Check weather & shops
+                </button>
+            </div>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="upload-section">
+            <div class="upload-box" id="uploadBox">
+                <input type="file" id="fileInput" accept="image/*" hidden>
+                <div class="upload-content">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h3 data-i18n="uploadTitle">Upload Crop Image</h3>
+                    <p data-i18n="uploadHint">Click or drag image here</p>
+                    <button class="btn-primary" onclick="document.getElementById('fileInput').click()" data-i18n="chooseFile">Choose File</button>
+                </div>
+            </div>
+            <div class="preview-box" id="previewBox" style="display: none;">
+                <img id="previewImage" src="" alt="Preview">
+                <button class="btn-secondary" onclick="resetUpload()">Change Image</button>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p data-i18n="analyzing">Analyzing image...</p>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <!-- Disease Detection Result -->
+            <div class="result-card disease-card">
+                <h2 data-i18n="diseaseCardTitle">🔍 Disease Detection Result</h2>
+                <div class="disease-info">
+                    <h3 id="diseaseName"></h3>
+                    <p id="diseaseDescription"></p>
+                </div>
+            </div>
+
+            <!-- Detailed Disease Information -->
+            <div class="result-card details-card">
+                <h2 data-i18n="detailsCardTitle">🧾 Detailed Disease Information</h2>
+                <div class="details-grid">
+                    <div class="details-column">
+                        <h4 data-i18n="causeLabel">Why this disease occurs</h4>
+                        <p id="diseaseCause"></p>
+
+                        <h4 data-i18n="symptomsLabel">Main symptoms</h4>
+                        <p id="diseaseSymptoms"></p>
+                    </div>
+                    <div class="details-column">
+                        <h4 data-i18n="preventionLabel">Prevention tips</h4>
+                        <p id="diseasePrevention"></p>
+
+                        <h4 data-i18n="managementLabel">Field management / proper solution</h4>
+                        <p id="diseaseManagement"></p>
+
+                        <h4 data-i18n="homeRemedyLabel">Home-made / low-cost solution</h4>
+                        <p id="diseaseHomeRemedy"></p>
+                    </div>
+                </div>
+                <div class="details-video">
+                    <h4 data-i18n="videoLabel">Video guide (YouTube)</h4>
+                    <div id="youtubeContainer"></div>
+                </div>
+            </div>
+
+            <!-- Treatment Suggestions -->
+            <div class="result-card treatment-card">
+                <h2 data-i18n="treatmentCardTitle">💊 Treatment Suggestions</h2>
+                <div class="treatment-item">
+                    <h4 data-i18n="fertilizerTitle">Fertilizer Recommendation</h4>
+                    <p id="fertilizerInfo"></p>
+                </div>
+                <div class="treatment-item">
+                    <h4 data-i18n="medicineTitle">Medicine/Pesticide</h4>
+                    <p id="medicineInfo"></p>
+                </div>
+            </div>
+
+            <!-- Nearby Shops -->
+            <div class="result-card shops-card">
+                <h2 data-i18n="shopsCardTitle">🏪 Nearby Agricultural Shops</h2>
+                <div id="shopsList" class="shops-list"></div>
+            </div>
+
+            <!-- Weather Advisory -->
+            <div class="result-card weather-card">
+                <h2 data-i18n="weatherCardTitle">🌤️ Weather Advisory</h2>
+                <div class="weather-location">
+                    <label for="weatherLocation" data-i18n="weatherLocationLabel">Enter your location:</label>
+                    <div class="weather-location-row">
+                        <input id="weatherLocation" type="text" placeholder="City / Village">
+                        <button id="weatherBtn" type="button" class="btn-primary" data-i18n="getWeatherBtn">Get Weather</button>
+                    </div>
+                    <button id="useLocationBtn" type="button" class="btn-secondary use-location-btn" data-i18n="useLocationBtn">
+                        Use my live location
+                    </button>
+                </div>
+                <div id="weatherInfo" class="weather-info"></div>
+            </div>
+
+        </div>
+
+        <!-- Voice Assistant Status -->
+        <div class="voice-status" id="voiceStatus" style="display: none;">
+            <p id="voiceMessage"></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+

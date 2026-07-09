@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Crop Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="page-contact">
+    <nav class="main-nav">
+        <a href="{{ url_for('home') }}" class="nav-logo">🌾 Crop Disease Detection</a>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}" data-i18n="navHome">Home</a>
+            <a href="{{ url_for('about') }}" data-i18n="navAbout">About</a>
+            <a href="{{ url_for('contact') }}" class="active" data-i18n="navContact">Contact</a>
+            {% if session.get('user') %}
+            <span class="nav-user">{{ session.get('name', 'User') }}</span>
+            <a href="{{ url_for('logout') }}" data-i18n="logout">Logout</a>
+            {% else %}
+            <a href="{{ url_for('login') }}" data-i18n="login">Login</a>
+            <a href="{{ url_for('register') }}" data-i18n="register">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container contact-container">
+        <header class="page-header">
+            <h1 data-i18n="contactHeroTitle">Contact our agri-tech team</h1>
+            <p data-i18n="contactHeroSubtitle">We are happy to help you use this platform in your farming practice.</p>
+        </header>
+
+        <section class="contact-section">
+            <h2 data-i18n="contactSupportTitle">Support for farmers</h2>
+            <p data-i18n="contactSupportBody1">
+                If you face any difficulty in uploading images, understanding disease results, or using the voice assistant, you can reach out to our support team. We will try to explain the steps in simple language and help you use the platform confidently.
+            </p>
+            <p data-i18n="contactSupportBody2">
+                When you contact us, please share details like your crop, approximate location (village / taluka / district), and a short description of the problem. This helps us respond faster and with more relevant advice.
+            </p>
+        </section>
+
+        <section class="contact-section">
+            <h2 data-i18n="contactDetailsTitle">Contact details</h2>
+            <p><strong data-i18n="contactEmailLabel">Email:</strong> <span>support@crop-ai.example</span></p>
+            <p><strong data-i18n="contactPhoneLabel">Phone:</strong> <span>+91-90000-00000</span></p>
+            <p><strong data-i18n="contactHoursLabel">Support hours:</strong> <span data-i18n="contactHoursValue">Monday to Saturday, 9:00 AM to 6:00 PM (IST)</span></p>
+        </section>
+
+        <section class="contact-section">
+            <h2 data-i18n="contactFeedbackTitle">Feedback and suggestions</h2>
+            <p data-i18n="contactFeedbackBody1">
+                We welcome feedback from farmers, agri-input dealers and experts. Your suggestions help us decide which crops, languages and features to prioritize next. If this platform is useful to you, please share it with other farmers in your network.
+            </p>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='contact.js') }}"></script>
+</body>
+</html>
+

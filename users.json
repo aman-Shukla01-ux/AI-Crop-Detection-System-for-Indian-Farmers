@@ -1,0 +1,10 @@
+{
+  "dhanwaniaashish001@gmail.com": {
+    "name": "Aashish Vijay Dhanwani",
+    "password": "pbkdf2:sha256:600000$l6KCg9dgFKwSFc5D$8831286cd1bbda35e66512d4e2ae91228804af7c7cc27de395e07dcaa3a43ed6"
+  },
+  "test@gmail.com": {
+    "name": "test",
+    "password": "scrypt:32768:8:1$WVUndyQciAxzxJkY$cdc6489dc21740ee05c90bb5fdced725fd979d222558762f4262eb79f4694d0cb85906604e21005b2a30b0af704ae01bc7d89ef451110b9aecd7966083a69276"
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Crop Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="page-home">
+    <nav class="main-nav">
+        <a href="{{ url_for('home') }}" class="nav-logo">🌾 Crop Disease Detection</a>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}" class="active" data-i18n="navHome">Home</a>
+            <a href="{{ url_for('yojanas') }}" data-i18n="navYojanas">Yojanas</a>
+            <a href="{{ url_for('seva_finance') }}" data-i18n="navSevaFinance">Seva & Finance</a>
+            <a href="#about" data-i18n="navAbout">About</a>
+            <a href="#contact" data-i18n="navContact">Contact</a>
+            <a id="navLogin" href="{{ url_for('login') }}" data-i18n="login">Login</a>
+            <a id="navRegister" href="{{ url_for('register') }}" data-i18n="register">Register</a>
+        </div>
+    </nav>
+
+    <div class="container home-container">
+        <header class="home-header">
+            <h1 data-i18n="homeTitle">🌾 AI Crop Disease Detection</h1>
+            <p class="subtitle" data-i18n="subtitle">Early Detection, Better Protection</p>
+        </header>
+
+        <div class="voice-welcome-card">
+            <h2 data-i18n="voiceTitle">Voice Assistant & Language</h2>
+            <p class="voice-prompt" data-i18n="voicePrompt">
+                Select your language below. After selection, all text and voice will be in that language.
+            </p>
+
+            <div class="voice-lang-row">
+                <label for="uiLanguage" data-i18n="langLabel">Language / भाषा / भाषा</label>
+                <select id="uiLanguage">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी (Hindi)</option>
+                    <option value="mr">मराठी (Marathi)</option>
+                </select>
+            </div>
+
+            <div class="voice-buttons">
+                <button type="button" id="introAllBtn" class="btn-voice" data-i18n="introAllBtn">
+                    🔊 Intro: English + हिंदी + मराठी
+                </button>
+            </div>
+
+            <p class="voice-hint" data-i18n="voiceHint">
+                Tip: First click the intro button to hear instructions, then choose your language.
+            </p>
+        </div>
+
+        <div class="home-actions">
+            <a id="goLogin" href="{{ url_for('login') }}" class="btn-home btn-login" data-i18n="login">Login</a>
+            <a id="goRegister" href="{{ url_for('register') }}" class="btn-home btn-register" data-i18n="register">Register</a>
+        </div>
+
+        <section id="about" class="home-section">
+            <h2 data-i18n="aboutTitle">About Us</h2>
+            <p data-i18n="aboutBody">
+                This platform helps farmers detect crop diseases early using AI, suggests the right fertilizers and pesticides, shows nearby agro shops, and gives simple weather guidance in your own language.
+            </p>
+        </section>
+
+        <section id="contact" class="home-section">
+            <h2 data-i18n="contactTitle">Contact Us</h2>
+            <p data-i18n="contactBody">
+                For support or suggestions, you can contact our agri-tech team by email or phone. We are here to help you protect your crops.
+            </p>
+            <p><strong>Email:</strong> support@crop-ai.example</p>
+            <p><strong>Phone:</strong> +91-90000-00000</p>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='home.js') }}"></script>
+</body>
+</html>
