@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🌾 AI Crop Disease Detection System
 
 A comprehensive web application that uses AI to detect crop diseases early, providing farmers with treatment suggestions, nearby shop information, weather advisories, and voice assistance in Hindi and Marathi.
@@ -159,3 +160,7 @@ For issues or questions, please create an issue in the repository.
 
 **Built with ❤️ for farmers**
 
+=======
+# AI-Crop-Detection-System-for-Indian-Farmers
+AI-powered crop detection system for Indian farmers using machine learning.
+>>>>>>> 1269f16a02e7a77519314f5d37d06d6694a3b60d
